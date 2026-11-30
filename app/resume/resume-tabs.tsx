@@ -1,33 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { sitePath } from "../site-path";
 
-// One PDF per role. Each tab has its own link: /resume#data-analyst and /resume#data-engineer.
-const resumes = [
-  {
-    key: "data-analyst",
-    label: "Data Analyst",
-    file: "/sampson-boateng-resume-data-analyst.pdf?v=20261130-1",
-    download: "Sampson-Boateng-Resume-Data-Analyst.pdf",
-  },
-  {
-    key: "data-engineer",
-    label: "Data Engineer",
-    file: "/sampson-boateng-resume-data-engineer.pdf?v=20261130-1",
-    download: "Sampson-Boateng-Resume-Data-Engineer.pdf",
-  },
-] as const;
+// One PDF per role, with full URLs built on the server (page.tsx).
+// Each tab has its own link: /resume#data-analyst and /resume#data-engineer.
+export type ResumeFile = {
+  key: "data-analyst" | "data-engineer";
+  label: string;
+  url: string;
+  download: string;
+};
 
-type ResumeKey = (typeof resumes)[number]["key"];
+type ResumeKey = ResumeFile["key"];
 
-export function ResumeTabs() {
+export function ResumeTabs({ resumes }: { resumes: ResumeFile[] }) {
   const [active, setActive] = useState<ResumeKey>("data-analyst");
 
   useEffect(() => {
     const fromHash = window.location.hash.replace("#", "");
     if (resumes.some((r) => r.key === fromHash)) setActive(fromHash as ResumeKey);
-  }, []);
+  }, [resumes]);
 
   const choose = (key: ResumeKey) => {
     setActive(key);
@@ -39,7 +31,7 @@ export function ResumeTabs() {
   };
 
   const current = resumes.find((r) => r.key === active) ?? resumes[0];
-  const url = sitePath(current.file);
+  const url = current.url;
 
   return (
     <section className="pdf-shell shell">

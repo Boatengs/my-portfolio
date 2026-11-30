@@ -1,5 +1,21 @@
 import { SiteNav } from "../site-nav";
-import { ResumeTabs } from "./resume-tabs";
+import { sitePath } from "../site-path";
+import { ResumeTabs, type ResumeFile } from "./resume-tabs";
+
+const resumes: ResumeFile[] = [
+  {
+    key: "data-analyst",
+    label: "Data Analyst",
+    url: sitePath("/sampson-boateng-resume-data-analyst.pdf?v=20261130-1"),
+    download: "Sampson-Boateng-Resume-Data-Analyst.pdf",
+  },
+  {
+    key: "data-engineer",
+    label: "Data Engineer",
+    url: sitePath("/sampson-boateng-resume-data-engineer.pdf?v=20261130-1"),
+    download: "Sampson-Boateng-Resume-Data-Engineer.pdf",
+  },
+];
 
 export default function Resume() {
   return (
@@ -13,7 +29,7 @@ export default function Resume() {
           engineer roles. Pick one to read it below or download the PDF.
         </p>
       </section>
-      <ResumeTabs />
+      <ResumeTabs resumes={resumes} />
     </main>
   );
 }

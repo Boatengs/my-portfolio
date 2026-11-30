@@ -67,8 +67,10 @@ const resume = fs.readFileSync("out/resume/index.html", "utf8");
 for (const marker of [
   "<iframe",
   'class="resume-pdf-frame"',
-  "/my-portfolio/sampson-boateng-resume.pdf?v=20260908-2",
-  'download="Sampson-Boateng-Resume.pdf"',
+  "Data Analyst",
+  "Data Engineer",
+  "/my-portfolio/sampson-boateng-resume-data-analyst.pdf?v=20261130-1",
+  'download="Sampson-Boateng-Resume-Data-Analyst.pdf"',
 ]) {
   if (!resume.includes(marker)) {
     throw new Error(`Latest resume export is missing: ${marker}`);
@@ -81,20 +83,26 @@ for (const forbidden of [
   "v=20260826-1",
   "v=20260907-1",
   "v=20260908-1",
+  "v=20260908-2",
 ]) {
   if (resume.includes(forbidden)) {
     throw new Error(`Stale or browser-fragile resume rendering detected: ${forbidden}`);
   }
 }
-const resumePath = "out/sampson-boateng-resume.pdf";
-const resumeBytes = fs.statSync(resumePath).size;
-if (resumeBytes !== 111830) {
-  throw new Error(`Expected the September 8 resume PDF (111830 bytes); found ${resumeBytes} bytes.`);
-}
-const resumeSha256 = crypto.createHash("sha256").update(fs.readFileSync(resumePath)).digest("hex");
-const expectedResumeSha256 = "79c59994d36b8fac11037835dd9cc75e3775c591cb88d8514f57f66aec51ae57";
-if (resumeSha256 !== expectedResumeSha256) {
-  throw new Error(`Expected exact September 8 resume SHA-256 ${expectedResumeSha256}; found ${resumeSha256}.`);
+// The November 30 resumes: one PDF per role, plus the old address serving the Data Analyst PDF.
+for (const [resumePath, bytes, sha] of [
+  ["out/sampson-boateng-resume-data-analyst.pdf", 129426, "c19a44420a782325bc990e200d740892772bbdb6b352d7c6e8914650f37d016c"],
+  ["out/sampson-boateng-resume-data-engineer.pdf", 44837, "b25c13f79c54461c39221b520809e8f161c802c7e1d19e5e6cbc6364df41cc30"],
+  ["out/sampson-boateng-resume.pdf", 129426, "c19a44420a782325bc990e200d740892772bbdb6b352d7c6e8914650f37d016c"],
+]) {
+  const found = fs.statSync(resumePath).size;
+  if (found !== bytes) {
+    throw new Error(`Expected ${resumePath} to be ${bytes} bytes; found ${found}.`);
+  }
+  const digest = crypto.createHash("sha256").update(fs.readFileSync(resumePath)).digest("hex");
+  if (digest !== sha) {
+    throw new Error(`Expected ${resumePath} SHA-256 ${sha}; found ${digest}.`);
+  }
 }
 
 const cssFiles = [];
@@ -117,4 +125,4 @@ if (!css.includes("resume-pdf-frame")) {
   throw new Error("Compiled portfolio CSS is missing the live resume PDF frame styling.");
 }
 
-console.log("Validated shared palette alignment, homepage brand polish, resilient portrait assets, and the exact September 8 resume rendered through the browser compatible iframe viewer.");
+console.log("Validated shared palette alignment, homepage brand polish, resilient portrait assets, and the November 30 Data Analyst and Data Engineer resumes rendered through the browser compatible iframe viewer.");

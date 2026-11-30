@@ -6,7 +6,8 @@ const basePath = "/my-portfolio";
 const rawAssets = [
   "/sam-profile.webp",
   "/skill-logos/",
-  "/sampson-boateng-resume.pdf",
+  "/sampson-boateng-resume-data-analyst.pdf",
+  "/sampson-boateng-resume-data-engineer.pdf",
 ];
 
 function filesUnder(directory) {
@@ -49,8 +50,10 @@ const resumePayload = files
   .filter((file) => file.startsWith(path.join(outRoot, "resume")) && file.endsWith(".txt"))
   .map((file) => fs.readFileSync(file, "utf8"))
   .join("\n");
-if (!resumePayload.includes(`${basePath}/sampson-boateng-resume.pdf?v=20260908-2`)) {
-  throw new Error("Resume payload must contain the base-prefixed PDF URL.");
+for (const pdf of ["sampson-boateng-resume-data-analyst.pdf", "sampson-boateng-resume-data-engineer.pdf"]) {
+  if (!resumePayload.includes(`${basePath}/${pdf}?v=20261130-1`)) {
+    throw new Error(`Resume payload must contain the base-prefixed URL of ${pdf}.`);
+  }
 }
 
 for (const source of [
