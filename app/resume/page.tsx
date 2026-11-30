@@ -6,7 +6,7 @@ const resumes: ResumeFile[] = [
   {
     key: "data-analyst",
     label: "Data Analyst",
-    url: sitePath("/sampson-boateng-resume-data-analyst.pdf?v=20261130-1"),
+    url: sitePath("/sampson-boateng-resume-data-analyst.pdf?v=20261130-2"),
     download: "Sampson-Boateng-Resume-Data-Analyst.pdf",
   },
   {

@@ -50,8 +50,8 @@ const resumePayload = files
   .filter((file) => file.startsWith(path.join(outRoot, "resume")) && file.endsWith(".txt"))
   .map((file) => fs.readFileSync(file, "utf8"))
   .join("\n");
-for (const pdf of ["sampson-boateng-resume-data-analyst.pdf", "sampson-boateng-resume-data-engineer.pdf"]) {
-  if (!resumePayload.includes(`${basePath}/${pdf}?v=20261130-1`)) {
+for (const pdf of ["sampson-boateng-resume-data-analyst.pdf?v=20261130-2", "sampson-boateng-resume-data-engineer.pdf?v=20261130-1"]) {
+  if (!resumePayload.includes(`${basePath}/${pdf}`)) {
     throw new Error(`Resume payload must contain the base-prefixed URL of ${pdf}.`);
   }
 }
