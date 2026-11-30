@@ -298,3 +298,9 @@
     min-height: 620px;
   }
 }
+
+/* Résumé role tabs (Data Analyst, Data Engineer) sit above the PDF, aligned with it. */
+.resume-tabs-row {
+  max-width: 980px;
+  margin: 0 auto;
+}
