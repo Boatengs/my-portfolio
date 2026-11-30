@@ -1,8 +1,21 @@
-import { StaticLink as Link } from "../static-link";
 import { SiteNav } from "../site-nav";
 import { sitePath } from "../site-path";
+import { ResumeTabs, type ResumeFile } from "./resume-tabs";
 
-const resumeUrl = sitePath("/sampson-boateng-resume.pdf?v=20260908-2");
+const resumes: ResumeFile[] = [
+  {
+    key: "data-analyst",
+    label: "Data Analyst",
+    url: sitePath("/sampson-boateng-resume-data-analyst.pdf?v=20261130-1"),
+    download: "Sampson-Boateng-Resume-Data-Analyst.pdf",
+  },
+  {
+    key: "data-engineer",
+    label: "Data Engineer",
+    url: sitePath("/sampson-boateng-resume-data-engineer.pdf?v=20261130-1"),
+    download: "Sampson-Boateng-Resume-Data-Engineer.pdf",
+  },
+];
 
 export default function Resume() {
   return (
@@ -12,28 +25,11 @@ export default function Resume() {
         <p className="eyebrow">CURRICULUM VITAE</p>
         <h1>Résumé</h1>
         <p>
-          The résumé is rendered directly below and remains available as a
-          downloadable PDF.
+          Two versions of my résumé, one for data analyst roles and one for data
+          engineer roles. Pick one to read it below or download the PDF.
         </p>
       </section>
-      <section className="pdf-shell shell">
-        <div className="resume-document">
-          <iframe
-            className="resume-pdf-frame"
-            src={`${resumeUrl}#view=FitH`}
-            title="Sampson Boateng résumé"
-            loading="eager"
-          />
-        </div>
-        <div className="pdf-actions">
-          <a href={resumeUrl} target="_blank" rel="noreferrer">
-            Open the original PDF ↗
-          </a>
-          <a href={resumeUrl} download="Sampson-Boateng-Resume.pdf">
-            Download a copy ↓
-          </a>
-        </div>
-      </section>
+      <ResumeTabs resumes={resumes} />
     </main>
   );
 }
