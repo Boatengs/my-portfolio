@@ -25,8 +25,8 @@ export default function Resume() {
         <p className="eyebrow">CURRICULUM VITAE</p>
         <h1>Résumé</h1>
         <p>
-          Two versions of my résumé, one for data analyst roles and one for data
-          engineer roles. Pick one to read it below or download the PDF.
+          Choose the résumé that fits the role: Data Analyst or Data Engineer.
+          Each opens below and can be downloaded as a PDF.
         </p>
       </section>
       <ResumeTabs resumes={resumes} />
