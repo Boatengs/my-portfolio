@@ -69,7 +69,7 @@ for (const marker of [
   'class="resume-pdf-frame"',
   "Data Analyst",
   "Data Engineer",
-  "/my-portfolio/sampson-boateng-resume-data-analyst.pdf?v=20261130-2",
+  "/my-portfolio/sampson-boateng-resume-data-analyst.pdf?v=20261130-3",
   'download="Sampson-Boateng-Resume-Data-Analyst.pdf"',
 ]) {
   if (!resume.includes(marker)) {
@@ -91,9 +91,9 @@ for (const forbidden of [
 }
 // The November 30 resumes: one PDF per role, plus the old address serving the Data Analyst PDF.
 for (const [resumePath, bytes, sha] of [
-  ["out/sampson-boateng-resume-data-analyst.pdf", 123151, "54e1ef6520b1af3a5331832f69381fa56f09fc4737102f6f776635fa32d81ae8"],
+  ["out/sampson-boateng-resume-data-analyst.pdf", 37609, "bb38014634bae293e27cb24883bac9729d447ee06ec3720f29603fd763ec4899"],
   ["out/sampson-boateng-resume-data-engineer.pdf", 44837, "b25c13f79c54461c39221b520809e8f161c802c7e1d19e5e6cbc6364df41cc30"],
-  ["out/sampson-boateng-resume.pdf", 123151, "54e1ef6520b1af3a5331832f69381fa56f09fc4737102f6f776635fa32d81ae8"],
+  ["out/sampson-boateng-resume.pdf", 37609, "bb38014634bae293e27cb24883bac9729d447ee06ec3720f29603fd763ec4899"],
 ]) {
   const found = fs.statSync(resumePath).size;
   if (found !== bytes) {
