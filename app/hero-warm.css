@@ -1,0 +1,243 @@
+/* Homepage hero, warm split: a cream band that opens with a greeting, the headline and
+   focus areas on the left, and a card on the right with the current role and the roles wanted.
+   Loaded last so it takes precedence over the earlier hero rules. */
+
+.hero.hero-warm {
+  position: relative;
+  min-height: auto;
+  padding-top: 72px;
+  padding-bottom: 84px;
+  margin-bottom: 0;
+  background: #f7f1ea;
+  box-shadow: 0 0 0 100vmax #f7f1ea;
+  clip-path: inset(0 -100vmax);
+}
+
+.hero.hero-warm::before {
+  content: none;
+}
+
+.hero-warm .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  gap: 40px;
+  align-items: center;
+  margin: 0;
+}
+
+/* Greeting with a small portrait */
+.hero-warm .hero-hello {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 26px;
+}
+
+.hero-warm .hero-hello img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(80, 50, 20, 0.1);
+  flex: none;
+}
+
+.hero-warm .hero-hello p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #4a433b;
+}
+
+.hero-warm .hero-hello .hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0 0 !important;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: #8a7f72;
+}
+
+.hero-warm .hero-hello .hero-kicker i {
+  width: 8px !important;
+  height: 8px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 50%;
+  background: #e44c39;
+  box-shadow: none;
+  flex: none;
+}
+
+.hero-warm .hero-hello .hero-kicker i::before,
+.hero-warm .hero-hello .hero-kicker i::after {
+  border-color: rgba(228, 76, 57, 0.6);
+}
+
+.hero-warm h1 {
+  margin: 0;
+}
+
+.hero-warm .hero-focus {
+  margin-top: 30px;
+}
+
+.hero-warm .hero-focus li {
+  letter-spacing: 0.1em;
+}
+
+/* The section after the hero starts closer, since the cream band already separates them */
+.hero-warm + .about-system {
+  padding-top: 104px;
+}
+
+/* Buttons */
+.hero-warm .hero-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 0;
+}
+
+.hero-warm .hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-warm .hero-btn span {
+  font-size: 14px;
+}
+
+.hero-warm .hero-btn-primary {
+  background: #191919;
+  color: #fff;
+}
+
+.hero-warm .hero-btn-primary:hover {
+  background: #e44c39;
+}
+
+.hero-warm .hero-btn-ghost {
+  border: 1px solid #b9aea1;
+  color: #2b2621;
+}
+
+.hero-warm .hero-btn-ghost span {
+  color: #e44c39;
+}
+
+.hero-warm .hero-btn-ghost:hover {
+  border-color: #191919;
+  background: #fff;
+}
+
+.hero-warm .hero-btn:focus-visible {
+  outline: 2px solid #e44c39;
+  outline-offset: 3px;
+}
+
+/* Current role card */
+.hero-warm .hero-now {
+  background: #fff;
+  border: 1px solid #eadfd2;
+  border-radius: 18px;
+  padding: 24px 26px;
+  box-shadow: 0 18px 40px rgba(80, 50, 20, 0.08);
+}
+
+.hero-warm .hero-now p {
+  margin: 0;
+}
+
+.hero-warm .hero-now-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a08f7d;
+}
+
+.hero-warm .hero-now-role {
+  margin-top: 8px !important;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #191919;
+}
+
+.hero-warm .hero-now-meta {
+  margin-top: 10px !important;
+  font-size: 14px;
+  color: #8a7f72;
+}
+
+.hero-warm .hero-now-split {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #efe6db;
+}
+
+.hero-warm .hero-now-want {
+  margin-top: 6px !important;
+  font-size: 16px;
+  color: #191919;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-warm .hero-btn {
+    transition: none;
+  }
+}
+
+/* Tablet and phone: the card moves under the buttons */
+@media (max-width: 900px) {
+  .hero.hero-warm {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .hero-warm + .about-system {
+    padding-top: 64px;
+  }
+
+  .hero-warm .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .hero-warm .hero-now {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-warm .hero-hello {
+    margin-bottom: 20px;
+  }
+
+  .hero-warm .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-warm .hero-btn {
+    justify-content: space-between;
+  }
+}

@@ -18,6 +18,7 @@ import "./footer-contact.css";
 import "./homepage-merge.css";
 import "./project-detail-art.css";
 import "./skills-upgrade.css";
+import "./hero-warm.css";
 import { sitePath } from "./site-path";
 export const metadata: Metadata = {
   title: "Sampson Boateng — Data Analytics & Applied Machine Learning",
