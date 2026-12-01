@@ -438,14 +438,25 @@ export default function Home() {
   return (
     <main>
       <SiteNav home />
-      <section className="hero shell" id="top">
-        <div className="hero-topline">
-          <div className="hero-kicker">
-            <i /> Open to opportunities
-          </div>
-        </div>
+      <section className="hero hero-warm shell" id="top">
         <div className="hero-grid">
-          <div>
+          <div className="hero-main">
+            <div className="hero-hello">
+              <img
+                src={sitePath("/sam-profile.webp")}
+                width="112"
+                height="112"
+                loading="eager"
+                decoding="async"
+                alt=""
+              />
+              <p>
+                Hi, I&apos;m Sam.
+                <span className="hero-kicker">
+                  <i /> Open to opportunities
+                </span>
+              </p>
+            </div>
             <h1>
               Data you can trust for <em>decisions that matter.</em>
             </h1>
@@ -455,23 +466,28 @@ export default function Home() {
               <li>Applied Machine Learning</li>
               <li>Data Engineering</li>
               <li>Data Governance</li>
+              <li>Research</li>
             </ul>
-          </div>
-          <div className="hero-aside">
-            <p className="lede-italic">
-              I build analysis and machine learning tools that people can check
-              and use. Most of my projects bring several
-              data frameworks together into one working system.
-            </p>
             <div className="hero-actions">
-              <a className="text-link" href="#work">
-                Explore selected work <span>↓</span>
+              <a className="hero-btn hero-btn-primary" href="#work">
+                Explore selected work <span aria-hidden="true">↓</span>
               </a>
-              <Link className="hero-resume-link" href="/resume">
-                View résumé <span>↗</span>
+              <Link className="hero-btn hero-btn-ghost" href="/resume">
+                View résumé <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>
+          <aside className="hero-now" aria-label="Current role and what I am looking for">
+            <p className="hero-now-label">Currently</p>
+            <p className="hero-now-role">
+              Finance, Development and IT Administration Support Analyst
+            </p>
+            <p className="hero-now-meta">Village Health Works · since June 2025</p>
+            <div className="hero-now-split">
+              <p className="hero-now-label">Looking for</p>
+              <p className="hero-now-want">Data analyst and data engineer roles</p>
+            </div>
+          </aside>
         </div>
       </section>
       <section className="section about-system shell" id="about">
