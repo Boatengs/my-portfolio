@@ -477,15 +477,32 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <aside className="hero-now" aria-label="Current role and what I am looking for">
-            <p className="hero-now-label">Currently</p>
-            <p className="hero-now-role">
-              Finance, Development and IT Administration Support Analyst
-            </p>
-            <p className="hero-now-meta">Village Health Works · since June 2025</p>
-            <div className="hero-now-split">
-              <p className="hero-now-label">Looking for</p>
-              <p className="hero-now-want">Data analyst and data engineer roles</p>
+          <aside
+            className="hero-visual"
+            role="img"
+            aria-label="Illustration of a rising bar chart above a data pipeline from sources through ingest and cleaning to a warehouse"
+          >
+            <div className="hero-visual-chart">
+              <svg viewBox="0 0 256 98" aria-hidden="true" focusable="false">
+                <rect x="0.0" y="59.5" width="25.0" height="36.5" rx="3" className={"hero-bar"} />
+                <rect x="33.0" y="46.1" width="25.0" height="49.9" rx="3" className={"hero-bar"} />
+                <rect x="66.0" y="51.8" width="25.0" height="44.2" rx="3" className={"hero-bar"} />
+                <rect x="99.0" y="34.6" width="25.0" height="61.4" rx="3" className={"hero-bar"} />
+                <rect x="132.0" y="40.3" width="25.0" height="55.7" rx="3" className={"hero-bar"} />
+                <rect x="165.0" y="23.0" width="25.0" height="73.0" rx="3" className={"hero-bar"} />
+                <rect x="198.0" y="28.8" width="25.0" height="67.2" rx="3" className={"hero-bar"} />
+                <rect x="231.0" y="11.5" width="25.0" height="84.5" rx="3" className={"hero-bar hero-bar-hi"} />
+                <line x1="0" y1="97" x2="256" y2="97" className="hero-bar-axis" />
+              </svg>
+            </div>
+            <div className="hero-visual-flow" aria-hidden="true">
+              <span>Sources</span>
+              <i>→</i>
+              <span>Ingest</span>
+              <i>→</i>
+              <span>Clean</span>
+              <i>→</i>
+              <span className="is-end">Warehouse</span>
             </div>
           </aside>
         </div>
