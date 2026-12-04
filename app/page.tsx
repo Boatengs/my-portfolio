@@ -496,6 +496,7 @@ export default function Home() {
               </svg>
             </div>
             <div className="hero-visual-flow" aria-hidden="true">
+              <b className="hero-flow-dot" />
               <span>Sources</span>
               <i>→</i>
               <span>Ingest</span>
