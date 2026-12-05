@@ -52,11 +52,10 @@ if (!home.includes("/my-portfolio/sam-profile.webp")) {
 for (const marker of [
   "solving together",
   "Fraud Detection Analysis",
-  // The home page features the two newest projects; check their headline evidence renders.
-  "99.5%",
-  "Minimum drift detection rate",
-  "3,257",
-  "Projects reconciled",
+  // The home page features the two newest projects; check their cards render. Figures are
+  // shown on each case study banner rather than repeated on the cards.
+  "CounterSignal Clinical AI Monitoring",
+  "RecoveryLens Disaster Recovery Funding",
 ]) {
   if (!home.includes(marker)) {
     throw new Error(`Homepage brand polish is missing expected content: ${marker}`);
