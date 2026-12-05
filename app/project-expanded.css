@@ -18,7 +18,7 @@
   --banner-max: 1140px;
   --banner-side: max(48px, calc((100% - var(--banner-max)) / 2));
   position: relative;
-  min-height: 560px;
+  min-height: 360px;
   overflow: hidden;
   color: #fff;
   background: linear-gradient(135deg, #0a0d12 0%, var(--kick, #3a3f47) 62%, var(--vis, #8a94a3) 125%) !important;

@@ -3,8 +3,8 @@ import type { Project } from "./projects";
 import { ProjectVisual } from "./project-visuals";
 
 // Full width banner at the top of each case study, in the style of the PFAS page:
-// a two word title, a short line above it, the project illustration, and up to four
-// evidence figures taken from the project's own evidence list.
+// a two word title, a short line above it and the project illustration. The evidence
+// figures are shown once, in the "What can be verified" section below the banner.
 const bannerWords: Record<string, { words: [string, string?]; kicker: string }> = {
   countersignal: { words: ["COUNTER", "SIGNAL"], kicker: "Clinical AI monitoring" },
   recoverylens: { words: ["RECOVERY", "LENS"], kicker: "Disaster recovery funding" },
@@ -27,7 +27,6 @@ const bannerWords: Record<string, { words: [string, string?]; kicker: string }> 
 export function ProjectBanner({ project, label }: { project: Project; label?: string }) {
   const entry = bannerWords[project.slug] ?? { words: [project.title.toUpperCase()], kicker: project.category };
   const [first, second] = entry.words;
-  const metrics = (project.evidence ?? []).slice(0, 4);
   // Longest word in the title, so the type can shrink to fit narrow screens.
   const longest = Math.max(first.length, second?.length ?? 0);
 
@@ -52,16 +51,6 @@ export function ProjectBanner({ project, label }: { project: Project; label?: st
       <div className="project-banner-art" aria-hidden="true">
         <ProjectVisual slug={project.slug} />
       </div>
-      {metrics.length > 0 && (
-        <dl className={`project-banner-metrics count-${metrics.length}`}>
-          {metrics.map((item) => (
-            <div key={item.label}>
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
       <small className="project-banner-tag" aria-hidden="true">
         {(label ?? project.category).toUpperCase()}
       </small>
