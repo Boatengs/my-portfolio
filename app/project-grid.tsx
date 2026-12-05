@@ -21,17 +21,22 @@ const filterOptions = [
 function ProjectCard({
   project,
   lead = false,
+  rich = false,
 }: {
   project: PortfolioProject;
   lead?: boolean;
+  rich?: boolean;
 }) {
   const proof = project.evidence?.[0];
+  // On the Projects page each card shows up to three evidence figures and the main tools.
+  const richMetrics = rich ? (project.evidence ?? []).slice(0, 3) : [];
+  const richTools = rich ? project.tools.slice(0, 6) : [];
 
   return (
     <Link
       href={`/projects/${project.slug}`}
       aria-label={`View case study: ${project.title}`}
-      className={`project-card project-card--editorial${lead ? " project-card--lead" : ""} accent-${project.accent}`}
+      className={`project-card project-card--editorial${lead ? " project-card--lead" : ""}${rich ? " project-card--rich" : ""} accent-${project.accent}`}
     >
       <ProjectCover project={project} />
       <div className="project-editorial-copy">
@@ -41,11 +46,29 @@ function ProjectCard({
         </div>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
-        {proof && (
-          <div className="project-editorial-proof">
-            <strong>{proof.value}</strong>
-            <span>{proof.label}</span>
-          </div>
+        {rich && richMetrics.length > 0 ? (
+          <dl className="project-rich-metrics">
+            {richMetrics.map((item) => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          proof && (
+            <div className="project-editorial-proof">
+              <strong>{proof.value}</strong>
+              <span>{proof.label}</span>
+            </div>
+          )
+        )}
+        {richTools.length > 0 && (
+          <ul className="project-rich-tools" aria-label="Main tools">
+            {richTools.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
         )}
         <span className="project-editorial-link">
           {project.slug === "world-happiness-analysis" ? "Open dashboard" : "View case study"}
@@ -109,10 +132,10 @@ export function ProjectGrid({ featured = false }: { featured?: boolean }) {
         </div>
       )}
 
-      <div className={`project-grid project-grid--editorial${featured ? " project-grid--featured" : ""}`}>
-        {leadProject && <ProjectCard project={leadProject} lead />}
+      <div className={`project-grid project-grid--editorial${featured ? " project-grid--featured" : " project-grid--rich"}`}>
+        {leadProject && <ProjectCard project={leadProject} lead rich />}
         {indexProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <ProjectCard key={project.slug} project={project} rich={!featured} />
         ))}
       </div>
     </>

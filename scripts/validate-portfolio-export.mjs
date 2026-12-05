@@ -102,7 +102,7 @@ const detailPageSource = fs.readFileSync("app/projects/[slug]/page.tsx", "utf8")
 for (const marker of ["<img", "project.image ?", "detail-capture", "application interface"]) {
   if (detailPageSource.includes(marker)) throw new Error(`Generated project detail visual regression detected: ${marker}`);
 }
-for (const marker of ["ProjectCover", 'variant="detail"', "detail-editorial-visual"]) {
+for (const marker of ["ProjectBanner", "<ProjectBanner project={project} label={visualLabel} />"]) {
   if (!detailPageSource.includes(marker)) throw new Error(`Generated project detail source is missing: ${marker}`);
 }
 
@@ -138,11 +138,13 @@ for (const marker of ["Browse by expertise", "Latest project", "Project index", 
 
 for (const slug of generatedProjectSlugs) {
   const file = `out/projects/${slug}/index.html`;
-  const html = requireText(file, "detail-editorial-visual");
-  requireText(file, "project-cover--detail");
-  const renderedDetailCovers = html.match(/class="project-cover cover-[^"]*project-cover--detail"/g) || [];
-  if (renderedDetailCovers.length !== 1) {
-    throw new Error(`${file} must render exactly one stable detail cover; found ${renderedDetailCovers.length}.`);
+  const html = requireText(file, "project-banner");
+  const banners = html.match(/<section class="project-banner accent-[a-z]+"/g) || [];
+  if (banners.length !== 1) {
+    throw new Error(`${file} must render exactly one case study banner; found ${banners.length}.`);
+  }
+  if (!/class="project-banner-metrics count-[34]"/.test(html)) {
+    throw new Error(`${file} banner must show three or four evidence figures.`);
   }
   for (const forbidden of ["detail-capture", "application interface"]) {
     if (html.includes(forbidden)) throw new Error(`${file} contains legacy screenshot detail markup: ${forbidden}`);

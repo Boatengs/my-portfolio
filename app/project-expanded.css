@@ -1,0 +1,301 @@
+/* Case study banner (all template case studies) and richer cards on the Projects page.
+   Loaded last so it takes precedence over earlier card and detail rules. */
+
+/* ---------- Case study banner, in the style of the PFAS page ---------- */
+/* Accent colours, matching the project card accents */
+.project-banner.accent-aqua { --vis: #5eead4; --kick: #0f7c70; }
+.project-banner.accent-blue { --vis: #60a5fa; --kick: #1d4ed8; }
+.project-banner.accent-coral { --vis: #fb8a6e; --kick: #c2410c; }
+.project-banner.accent-lime { --vis: #b8f55a; --kick: #4d7c0f; }
+.project-banner.accent-orange { --vis: #fbbf77; --kick: #b45309; }
+.project-banner.accent-pink { --vis: #f9a8d4; --kick: #be185d; }
+.project-banner.accent-red { --vis: #f87171; --kick: #c0362c; }
+.project-banner.accent-teal { --vis: #2dd4bf; --kick: #0f7c70; }
+.project-banner.accent-violet { --vis: #a78bfa; --kick: #6d4fd6; }
+.project-banner.accent-yellow { --vis: #facc15; --kick: #a16207; }
+
+.project-banner {
+  --banner-max: 1140px;
+  --banner-side: max(48px, calc((100% - var(--banner-max)) / 2));
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #0a0d12 0%, var(--kick, #3a3f47) 62%, var(--vis, #8a94a3) 125%) !important;
+}
+
+.project-banner::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: -95px;
+  top: -100px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 65px rgba(255, 255, 255, 0.05), 0 0 0 130px rgba(255, 255, 255, 0.03);
+}
+
+.project-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1), #000);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1), #000);
+  pointer-events: none;
+}
+
+.project-banner-core {
+  position: absolute;
+  z-index: 3;
+  top: 62px;
+  left: var(--banner-side);
+  right: var(--banner-side);
+}
+
+.project-banner-kicker {
+  display: block;
+  color: var(--vis);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.project-banner-title {
+  display: block;
+  margin-top: 22px;
+  font-size: clamp(60px, 8vw, 118px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.project-banner-title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.78);
+}
+
+.project-banner-art {
+  position: absolute;
+  z-index: 2;
+  top: 70px;
+  right: var(--banner-side);
+  width: 380px;
+  opacity: 0.92;
+}
+
+.project-banner-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-banner-metrics {
+  position: absolute;
+  z-index: 3;
+  left: var(--banner-side);
+  right: var(--banner-side);
+  bottom: 42px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.project-banner-metrics.count-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-banner-metrics div {
+  display: flex;
+  flex-direction: column;
+  padding: 17px 18px;
+  background: rgba(6, 10, 16, 0.55);
+}
+
+.project-banner-metrics dd {
+  order: -1;
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.project-banner-metrics dt {
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-banner-tag {
+  position: absolute;
+  z-index: 4;
+  right: 28px;
+  bottom: 14px;
+  color: rgba(255, 255, 255, 0.68);
+  font: 700 9px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.11em;
+}
+
+@media (max-width: 1000px) {
+  .project-banner-art {
+    width: 300px;
+    opacity: 0.55;
+  }
+}
+
+/* Phone: the banner flows normally instead of using fixed positions */
+@media (max-width: 760px) {
+  .project-banner {
+    min-height: 0;
+    padding: 48px 24px 44px;
+  }
+
+  .project-banner-core,
+  .project-banner-metrics {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .project-banner-title {
+    /* Fit the longest word in the width: about 0.74em per capital letter */
+    font-size: min(76px, calc((100vw - 48px) / (var(--title-len, 6) * 0.74)));
+  }
+
+  .project-banner-art {
+    display: none;
+  }
+
+  .project-banner-metrics,
+  .project-banner-metrics.count-3 {
+    margin-top: 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-banner-metrics div {
+    padding: 12px;
+  }
+
+  .project-banner-metrics dd {
+    font-size: 20px;
+  }
+
+  .project-banner-tag {
+    position: relative;
+    display: block;
+    right: auto;
+    bottom: auto;
+    margin-top: 18px;
+    text-align: right;
+  }
+}
+
+/* ---------- Projects page: two columns of richer cards ---------- */
+.project-grid--rich {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+}
+
+.project-grid--rich .project-card--rich .project-editorial-copy > p {
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  display: block !important;
+  overflow: visible !important;
+}
+
+.project-grid--rich .project-card--rich:not(.project-card--lead) .project-cover.project-cover--visual {
+  height: 230px;
+}
+
+.project-rich-metrics {
+  margin: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #ece6de;
+  border-radius: 10px;
+  background: #ece6de;
+}
+
+.project-rich-metrics div {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.project-rich-metrics dd {
+  order: -1;
+  margin: 0;
+  color: var(--kick, #191919);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.project-rich-metrics dt {
+  margin-top: 3px;
+  color: #6b6257;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.project-rich-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-rich-tools li {
+  padding: 4px 10px;
+  border: 1px solid #e2dcd4;
+  border-radius: 999px;
+  color: #3b352f;
+  font-size: 11.5px;
+}
+
+.project-grid--rich .project-card--rich .project-editorial-link {
+  margin-top: 18px;
+}
+
+@media (max-width: 860px) {
+  .project-grid--rich {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-rich-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-rich-metrics div {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .project-rich-metrics dt {
+    margin-top: 0;
+    text-align: right;
+  }
+}
