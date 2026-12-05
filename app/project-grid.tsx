@@ -28,8 +28,8 @@ function ProjectCard({
   rich?: boolean;
 }) {
   const proof = project.evidence?.[0];
-  // On the Projects page each card shows up to three evidence figures and the main tools.
-  const richMetrics = rich ? (project.evidence ?? []).slice(0, 3) : [];
+  // On the Projects page each card shows the main tools. Its figures are left to the
+  // case study banner, so they are not repeated on the card.
   const richTools = rich ? project.tools.slice(0, 6) : [];
 
   return (
@@ -46,22 +46,11 @@ function ProjectCard({
         </div>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
-        {rich && richMetrics.length > 0 ? (
-          <dl className="project-rich-metrics">
-            {richMetrics.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          proof && (
-            <div className="project-editorial-proof">
-              <strong>{proof.value}</strong>
-              <span>{proof.label}</span>
-            </div>
-          )
+        {!rich && proof && (
+          <div className="project-editorial-proof">
+            <strong>{proof.value}</strong>
+            <span>{proof.label}</span>
+          </div>
         )}
         {richTools.length > 0 && (
           <ul className="project-rich-tools" aria-label="Main tools">

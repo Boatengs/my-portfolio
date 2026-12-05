@@ -221,40 +221,6 @@
   height: 230px;
 }
 
-.project-rich-metrics {
-  margin: 18px 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid #ece6de;
-  border-radius: 10px;
-  background: #ece6de;
-}
-
-.project-rich-metrics div {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 12px;
-  background: #fff;
-}
-
-.project-rich-metrics dd {
-  order: -1;
-  margin: 0;
-  color: var(--kick, #191919);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.project-rich-metrics dt {
-  margin-top: 3px;
-  color: #6b6257;
-  font-size: 11.5px;
-  line-height: 1.35;
-}
-
 .project-rich-tools {
   display: flex;
   flex-wrap: wrap;
@@ -282,20 +248,3 @@
   }
 }
 
-@media (max-width: 420px) {
-  .project-rich-metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-rich-metrics div {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .project-rich-metrics dt {
-    margin-top: 0;
-    text-align: right;
-  }
-}
