@@ -143,8 +143,11 @@ for (const slug of generatedProjectSlugs) {
   if (banners.length !== 1) {
     throw new Error(`${file} must render exactly one case study banner; found ${banners.length}.`);
   }
-  if (!/class="project-banner-metrics count-[34]"/.test(html)) {
-    throw new Error(`${file} banner must show three or four evidence figures.`);
+  if (html.includes("project-banner-metrics")) {
+    throw new Error(`${file} banner repeats the evidence figures shown in What can be verified.`);
+  }
+  if (!html.includes("What can be verified")) {
+    throw new Error(`${file} must keep the What can be verified evidence section.`);
   }
   for (const forbidden of ["detail-capture", "application interface"]) {
     if (html.includes(forbidden)) throw new Error(`${file} contains legacy screenshot detail markup: ${forbidden}`);
