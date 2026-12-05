@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { StaticLink as Link } from "../../static-link";
 import { SiteNav } from "../../site-nav";
-import { ProjectCover } from "../../project-cover";
+import { ProjectBanner } from "../../project-banner";
 import { notFound } from "next/navigation";
 import { allProjects, generatedProjectPages } from "../../project-registry";
 
@@ -42,7 +42,7 @@ export default async function ProjectPage({
   const visualLabel =
     "imageLabel" in project && typeof project.imageLabel === "string"
       ? project.imageLabel
-      : "PROJECT CASE STUDY";
+      : undefined;
   const liveUrl =
     "liveUrl" in project && typeof project.liveUrl === "string"
       ? project.liveUrl
@@ -61,12 +61,7 @@ export default async function ProjectPage({
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
       </section>
-      <section
-        className="detail-editorial-visual"
-        aria-label={`${project.title} project visual`}
-      >
-        <ProjectCover project={project} variant="detail" label={visualLabel} />
-      </section>
+      <ProjectBanner project={project} label={visualLabel} />
       {project.embedUrl && (
         <section
           className="live-embed shell"
