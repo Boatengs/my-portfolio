@@ -27,9 +27,8 @@ function ProjectCard({
   lead?: boolean;
   rich?: boolean;
 }) {
-  const proof = project.evidence?.[0];
-  // On the Projects page each card shows the main tools. Its figures are left to the
-  // case study banner, so they are not repeated on the card.
+  // Cards show no figures: each case study banner shows them, so they are not repeated.
+  // On the Projects page each card also lists the main tools.
   const richTools = rich ? project.tools.slice(0, 6) : [];
 
   return (
@@ -46,12 +45,6 @@ function ProjectCard({
         </div>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
-        {!rich && proof && (
-          <div className="project-editorial-proof">
-            <strong>{proof.value}</strong>
-            <span>{proof.label}</span>
-          </div>
-        )}
         {richTools.length > 0 && (
           <ul className="project-rich-tools" aria-label="Main tools">
             {richTools.map((tool) => (
