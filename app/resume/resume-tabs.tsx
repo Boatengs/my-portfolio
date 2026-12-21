@@ -35,6 +35,7 @@ export function ResumeTabs({ resumes }: { resumes: ResumeFile[] }) {
 
   return (
     <section className="pdf-shell shell">
+      {resumes.length > 1 && (
       <div className="resume-tabs-row">
         <div className="lx-tabs" role="tablist" aria-label="Résumé by role">
           {resumes.map((r) => (
@@ -53,7 +54,8 @@ export function ResumeTabs({ resumes }: { resumes: ResumeFile[] }) {
           ))}
         </div>
       </div>
-      <div id="resume-panel" role="tabpanel" aria-labelledby={`resume-tab-${current.key}`}>
+      )}
+      <div id="resume-panel" role={resumes.length > 1 ? "tabpanel" : undefined} aria-labelledby={resumes.length > 1 ? `resume-tab-${current.key}` : undefined}>
         <div className="resume-document">
           <iframe
             key={current.key}

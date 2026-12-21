@@ -9,12 +9,6 @@ const resumes: ResumeFile[] = [
     url: sitePath("/sampson-boateng-resume-data-analyst.pdf?v=20261221-1"),
     download: "Sampson-Boateng-Resume-Data-Analyst.pdf",
   },
-  {
-    key: "data-engineer",
-    label: "Data Engineer",
-    url: sitePath("/sampson-boateng-resume-data-engineer.pdf?v=20261221-1"),
-    download: "Sampson-Boateng-Resume-Data-Engineer.pdf",
-  },
 ];
 
 export default function Resume() {
@@ -25,8 +19,7 @@ export default function Resume() {
         <p className="eyebrow">CURRICULUM VITAE</p>
         <h1>Résumé</h1>
         <p>
-          Choose the résumé that fits the role: Data Analyst or Data Engineer.
-          Each opens below and can be downloaded as a PDF.
+          My Data Analyst résumé opens below and can be downloaded as a PDF.
         </p>
       </section>
       <ResumeTabs resumes={resumes} />
