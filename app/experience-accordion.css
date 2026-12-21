@@ -163,6 +163,23 @@
   background: var(--atelier-red, #e44c39);
 }
 
+.role-group-heading {
+  margin: 26px 0 0;
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--ink, #111310);
+}
+
+.role-group + .role-group .role-group-heading {
+  margin-top: 22px;
+}
+
+.role-group ul {
+  margin-top: 10px;
+}
+
 @media (max-width: 760px) {
   .timeline-controls {
     margin-top: -10px;

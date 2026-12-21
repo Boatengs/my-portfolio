@@ -8,18 +8,48 @@ type Role = {
   title: string;
   org: string;
   duties: string[];
+  groups?: { heading: string; items: string[] }[];
 };
 
 const roles: Role[] = [
   {
-    period: "2025 to PRESENT",
+    period: "JUNE 2025 to PRESENT",
     place: "New York",
     title: "Finance, Development & IT Administration Support Analyst",
     org: "Village Health Works",
-    duties: [
-      "Analyze financial and donor data, investigate discrepancies, prepare forecasts and management reporting, and establish data quality standards that improve trust in organizational records.",
-      "Traced a systematic error in an expatriate health insurance billing extract to annual rates being calculated as monthly ones, then documented the correction.",
-      "Provision access and onboard users to internal platforms, Google Workspace and Microsoft 365, and document system processes so technical and nontechnical colleagues can use them with confidence.",
+    duties: [],
+    groups: [
+      {
+        heading: "Finance",
+        items: [
+          "Reduce Cigna expatriate insurance premium calculation time from several days to under an hour by automating the process; apply root cause analysis (RCA) to find and correct a systematic annual versus monthly rate error during a full premium reconciliation.",
+          "Prepare budget-to-actual variance analyses and forecasts for management and cross-functional users using QuickBooks and Excel.",
+        ],
+      },
+      {
+        heading: "Development and Compliance",
+        items: [
+          "Process gift entries and donor acknowledgment letters in Bloomerang CRM, applying consistent data entry, normalization and quality control standards.",
+          "Extract, clean, transform and validate donor and financial records; investigate discrepancies, confirm completeness and document resolutions.",
+          "Research resource allocation and summarize findings to support planning decisions.",
+          "Ensure organizational compliance by accurately completing state and charitable registrations across all jurisdictions and reporting discrepancies for resolution.",
+        ],
+      },
+      {
+        heading: "IT Administration",
+        items: [
+          "Administer the user account lifecycle (provisioning, access permissions and deprovisioning) across Google Workspace, Microsoft 365, Slack, Salesforce and Box for approximately 300 staff in New York and Kigutu, Burundi.",
+          "Provide technical support by troubleshooting staff devices, investigating phishing and scam activity, and applying security practices that protect organizational data.",
+          "Oversee software licensing and agreements and coordinate with external IT vendors.",
+        ],
+      },
+      {
+        heading: "Reporting and Cross-Functional Support",
+        items: [
+          "Develop and maintain recurring analytical reports and dashboard-ready datasets that support management decisions on fiscal oversight, donor activity, planning and operations.",
+          "Partner with finance, development and IT teams to gather reporting needs and translate them into data definitions, analytical outputs and documented procedures.",
+        ],
+      },
     ],
   },
   {
@@ -128,11 +158,24 @@ export function ExperienceTimeline() {
                   className="role-panel"
                 >
                   <div>
-                    <ul>
-                      {role.duties.map((duty) => (
-                        <li key={duty}>{duty}</li>
-                      ))}
-                    </ul>
+                    {role.groups ? (
+                      role.groups.map((group) => (
+                        <div key={group.heading} className="role-group">
+                          <h5 className="role-group-heading">{group.heading}</h5>
+                          <ul>
+                            {group.items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))
+                    ) : (
+                      <ul>
+                        {role.duties.map((duty) => (
+                          <li key={duty}>{duty}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </div>
