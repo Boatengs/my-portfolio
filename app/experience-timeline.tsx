@@ -53,7 +53,7 @@ const roles: Role[] = [
     ],
   },
   {
-    period: "2024 to 2025",
+    period: "FEBRUARY 2024 to MARCH 2025",
     place: "Portland, Maine",
     title: "Student Ambassador",
     org: "Northeastern University · The Roux Institute",
@@ -64,7 +64,7 @@ const roles: Role[] = [
     ],
   },
   {
-    period: "2022",
+    period: "JUNE 2022 to SEPTEMBER 2022",
     place: "Saratov, Russia",
     title: "Software Engineer Intern",
     org: "Bosch Techno-Engineering Ltd",
@@ -75,7 +75,7 @@ const roles: Role[] = [
     ],
   },
   {
-    period: "2019 to 2023",
+    period: "NOVEMBER 2019 to MARCH 2023",
     place: "Saratov, Russia",
     title: "Peer Tutor",
     org: "Independent Academic & Language Support",
