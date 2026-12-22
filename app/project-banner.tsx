@@ -17,6 +17,7 @@ const bannerWords: Record<string, { words: [string, string?]; kicker: string }> 
   "medical-qa": { words: ["MEDICAL", "Q&A"], kicker: "Fine tuned medical question answering" },
   "skin-classifier": { words: ["SKIN", "VISION"], kicker: "Explainable skin lesion classifier" },
   "object-detector": { words: ["OPEN", "VOCABULARY"], kicker: "Text prompted object detection" },
+  "clip-vision-language": { words: ["IMAGE", "LANGUAGE"], kicker: "Search images with plain words" },
   "skin-lesion-segmentation": { words: ["LESION", "SEGMENT"], kicker: "Skin lesion segmentation" },
   "llm-evaluation": { words: ["LLM", "EVAL"], kicker: "Fine tuned LLM evaluation" },
   "wastewater-infrastructure-analytics": { words: ["ASSET", "RISK"], kicker: "Wastewater infrastructure analytics" },

@@ -140,6 +140,18 @@ function Visual({ slug }: { slug: string }) {
           <rect x="210" y="44" width="70" height="16" fill={A} />
         </>
       );
+    case "clip-vision-language":
+      return (
+        <>
+          <rect x="70" y="50" width="70" height="70" rx="8" fill={M} />
+          <rect x="150" y="50" width="70" height="70" rx="8" fill={A} opacity="0.75" />
+          <rect x="70" y="130" width="70" height="30" rx="6" fill={M} opacity="0.6" />
+          <rect x="150" y="130" width="70" height="30" rx="6" fill={M} opacity="0.6" />
+          <rect x="250" y="70" width="128" height="30" rx="15" fill="none" stroke={A} strokeWidth="2.5" />
+          <text x="261" y="90" fill={A} fontSize="11" fontFamily="monospace">"a cute animal"</text>
+          <line x1="250" y1="85" x2="222" y2="85" stroke={A} strokeWidth="2" strokeDasharray="4 4" />
+        </>
+      );
     case "skin-lesion-segmentation":
       return (
         <>
