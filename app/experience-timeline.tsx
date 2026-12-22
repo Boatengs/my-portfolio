@@ -77,11 +77,24 @@ const roles: Role[] = [
   {
     period: "2019 to 2023",
     place: "Saratov, Russia",
-    title: "Peer Tutor, English Language",
+    title: "Peer Tutor",
     org: "Independent Academic & Language Support",
     duties: [
       "Provided personalized English language instruction to Russian learners, strengthening conversational fluency, reading comprehension, and practical communication for academic study, international travel, tourism, and everyday situations.",
       "Adapted lessons to individual goals, proficiency levels and confidence, helping students use English effectively in academic, professional and social settings.",
+    ],
+  },
+  {
+    period: "FEBRUARY 2018 to APRIL 2018",
+    place: "Accra, Ghana",
+    title: "Public Sector Consultancy and Training Support (Internship)",
+    org: "Ghana Institute of Management and Public Administration (GIMPA) · Consultancy, Training and Innovation Directorate",
+    duties: [
+      "Supported the design and facilitation of capacity development workshops for government Ministries, Departments and Agencies (MDAs), each engaging 50 to 200 officials; evaluations showed strong satisfaction and knowledge gains.",
+      "Coordinated workshop logistics for groups of up to 200 officials, including stakeholder invitations, registration, venue arrangements and attendance records.",
+      "Prepared briefing notes, presentation materials and handouts, and documented proceedings in reports summarizing key issues, outcomes and recommendations for client ministries.",
+      "Compiled and reported data on participating officials and ministries for program records and client reporting, and shared evaluation findings with consultants to improve future programs.",
+      "Served as liaison between GIMPA consultants and ministry focal persons before, during and after each engagement.",
     ],
   },
 ];
