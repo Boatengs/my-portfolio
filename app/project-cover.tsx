@@ -13,6 +13,7 @@ const coverCodes: Record<string, [string, string]> = {
   "medical-qa": ["MEDICAL", "Q+A"],
   "skin-classifier": ["VISION", "EXPLAIN"],
   "object-detector": ["OPEN", "VOCAB"],
+  "clip-vision-language": ["CLIP", "SEARCH"],
   "skin-lesion-segmentation": ["LESION", "SEGMENT"],
   "llm-evaluation": ["LLM", "EVAL"],
   "pfas-water-decision-intelligence": ["PFAS", "DECISION"],
