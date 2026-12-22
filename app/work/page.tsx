@@ -23,7 +23,7 @@ export default function Work() {
           <p className="work-hero-intro">
             A curated body of applied analytics, machine learning, and decision-support
             projects. Each case study is organized around the problem, evidence, outcome,
-            and practical use—not just the technology used to build it.
+            and practical use, not just the technology used to build it.
           </p>
         </div>
         <div className="work-hero-facts" aria-label="Portfolio overview">

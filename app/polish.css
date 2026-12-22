@@ -1,0 +1,38 @@
+/* Polish pass: same content and structure, calmer presentation. Loaded last. */
+
+/* Headline closing phrases match the rest of the heading. */
+.hero h1 em, .section h2 em, .footer h2 em, .availability h2 em,
+.impact-head h2 em, .impact-preview h2 em, .impact-page-hero h1 em,
+.work-page-hero h1 em, .leadership-preview h2 em, .leadership-page-hero h1 em,
+.skills-page-hero h1 em, .person-values h2 em, .play-grid h2 em,
+.visual-journal h2 em, .person-closing h2 em, main h1 em, main h2 em {
+  font-family: inherit !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+/* Section labels read as plain small headings. */
+.eyebrow {
+  letter-spacing: .06em !important;
+  font-weight: 600 !important;
+}
+
+/* No scroll-driven fade-ins: every section is simply there. */
+.section-head, .timeline article, .about-profile, .skill-list > div,
+.education-grid article, .role-card, .award-card, .capability-card {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* No glow behind the dark sections. */
+.footer, .availability { background: #111316 !important; }
+
+/* Tighter vertical rhythm between home sections. */
+.about-system { padding-bottom: 96px !important; }
+.experience.background { padding-bottom: 88px !important; }
+#main-content > main:not([class]) section.shell:not(.about-system):not(.experience) { padding-top: 112px !important; }
+.more-about { padding-bottom: 96px !important; }
+.footer--contact { padding-top: 96px !important; }

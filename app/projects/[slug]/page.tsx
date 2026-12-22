@@ -112,7 +112,7 @@ export default async function ProjectPage({
               <h2>What can be verified.</h2>
             </div>
             <p>
-              Metrics and outputs drawn from the project artifacts—not estimates
+              Metrics and outputs drawn from the project artifacts, not estimates
               added for presentation.
             </p>
           </div>
@@ -157,7 +157,7 @@ export default async function ProjectPage({
         </article>
       </section>
       <section className="application-story shell">
-        <p className="eyebrow">04 / WHERE THIS WORK APPLIES</p>
+        <p className="eyebrow">WHERE THIS WORK APPLIES</p>
         <div>
           <h2>From project to practical use.</h2>
           <p>{project.applications}</p>
@@ -165,12 +165,12 @@ export default async function ProjectPage({
       </section>
       <section className="reflection shell">
         <div>
-          <span>05 / LIMITATION</span>
+          <span>LIMITATION</span>
           <h2>What the project does not solve yet.</h2>
           <p>{project.limitations}</p>
         </div>
         <div>
-          <span>06 / NEXT ITERATION</span>
+          <span>NEXT ITERATION</span>
           <h2>Future advancement</h2>
           <p>{project.future}</p>
         </div>

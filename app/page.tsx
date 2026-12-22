@@ -511,7 +511,7 @@ export default function Home() {
       <section className="section about-system shell" id="about">
         <div className="about-system-head">
           <div>
-            <p className="eyebrow">01 / ABOUT</p>
+            <p className="eyebrow">ABOUT</p>
             <h2>
               Accuracy first, <em>then everything else.</em>
             </h2>
@@ -571,7 +571,7 @@ export default function Home() {
       <section className="section shell experience background" id="experience">
         <div className="section-head compact">
           <div>
-            <p className="eyebrow">02 / BACKGROUND</p>
+            <p className="eyebrow">BACKGROUND</p>
             <h2>
               Expertise shaped by
               <br />
@@ -621,7 +621,7 @@ export default function Home() {
       <section className="section shell" id="work">
         <div className="section-head">
           <div>
-            <p className="eyebrow">03 / PROJECTS</p>
+            <p className="eyebrow">PROJECTS</p>
             <h2>
               Applied solutions to
               <br />
@@ -647,7 +647,7 @@ export default function Home() {
       <section className="section shell skills-preview" id="skills">
         <div className="section-head">
           <div>
-            <p className="eyebrow">04 / SKILLS</p>
+            <p className="eyebrow">SKILLS</p>
             <h2>
               Technical capabilities
               <br />
@@ -664,7 +664,7 @@ export default function Home() {
       <section className="section shell more-about" id="more">
         <div className="section-head compact">
           <div>
-            <p className="eyebrow">05 / MORE ABOUT ME</p>
+            <p className="eyebrow">MORE ABOUT ME</p>
             <h2>
               Beyond the
               <br />
